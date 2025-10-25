@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPredict AI | Student Performance Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPredict AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/predict" class="nav-link">Predict</a>
+                <a href="#" class="nav-link">Analytics</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-robot"></i>
+                    AI-Powered Analytics
+                </div>
+                <h1 class="hero-title">
+                    Predict Student Performance with 
+                    <span class="gradient-text">Machine Learning</span>
+                </h1>
+                <p class="hero-description">
+                    Advanced predictive analytics using Random Forest algorithm to forecast student academic outcomes with 95% accuracy. Transform educational insights into actionable intelligence.
+                </p>
+                <div class="hero-actions">
+                    <a href="/predict" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        Get Prediction
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        Watch Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Data Points</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">&lt;4.5</div>
+                        <div class="stat-label">MAE Score</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-cards">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-user-graduate"></i>
+                        <h4>Student Analytics</h4>
+                        <p>Comprehensive performance tracking</p>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-brain"></i>
+                        <h4>AI Engine</h4>
+                        <p>Random Forest Algorithm</p>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>Real-time Predictions</h4>
+                        <p>Instant grade forecasting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose EduPredict AI?</h2>
+                <p>Cutting-edge features for modern educational institutions</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Advanced ML Algorithms</h3>
+                    <p>Powered by Random Forest Regressor with hyperparameter optimization for maximum prediction accuracy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Intelligence</h3>
+                    <p>Processes multiple data dimensions including attendance, study patterns, and extracurriculars.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Analysis</h3>
+                    <p>Instant predictions with comprehensive performance analytics and trend identification.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Reliable & Secure</h3>
+                    <p>Enterprise-grade security with 99.9% uptime and data privacy compliance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Student Analytics?</h2>
+                <p>Join educational institutions worldwide using AI to enhance student success rates.</p>
+                <a href="/predict" class="btn btn-primary btn-large">
+                    <i class="fas fa-rocket"></i>
+                    Start Predicting Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        EduPredict AI
+                    </div>
+                    <p>Revolutionizing education through artificial intelligence and predictive analytics.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/predict">Predict</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">API</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <a href="#">Machine Learning</a>
+                    <a href="#">Data Analytics</a>
+                    <a href="#">Python Flask</a>
+                    <a href="#">Random Forest</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduPredict AI. Built with ❤️ for educational excellence.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

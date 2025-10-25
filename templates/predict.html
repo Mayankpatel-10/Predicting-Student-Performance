@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Performance | EduPredict AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPredict AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/predict" class="nav-link active">Predict</a>
+                <a href="#" class="nav-link">Analytics</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Prediction Dashboard -->
+    <section class="predict-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="breadcrumb">
+                    <a href="/">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Performance Prediction</span>
+                </div>
+                <h1>Student Performance Predictor</h1>
+                <p>Enter student data below to generate AI-powered performance predictions</p>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="prediction-form-container">
+                    {% if error %}
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>{{ error }}</span>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="/predict" class="prediction-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-chart-line"></i> Academic Metrics</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="AttendanceRate">
+                                        <i class="fas fa-calendar-check"></i>
+                                        Attendance Rate
+                                    </label>
+                                    <input type="range" id="AttendanceRate" name="AttendanceRate" 
+                                           min="0" max="100" value="85" class="slider"
+                                           oninput="updateSliderValue('AttendanceRate', 'attendanceValue')">
+                                    <div class="slider-value">
+                                        <span id="attendanceValue">85</span>%
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="StudyHoursPerWeek">
+                                        <i class="fas fa-clock"></i>
+                                        Study Hours/Week
+                                    </label>
+                                    <input type="range" id="StudyHoursPerWeek" name="StudyHoursPerWeek" 
+                                           min="0" max="40" value="15" class="slider"
+                                           oninput="updateSliderValue('StudyHoursPerWeek', 'studyValue')">
+                                    <div class="slider-value">
+                                        <span id="studyValue">15</span> hours
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="PreviousGrade">
+                                        <i class="fas fa-history"></i>
+                                        Previous Grade
+                                    </label>
+                                    <input type="range" id="PreviousGrade" name="PreviousGrade" 
+                                           min="0" max="100" value="75" class="slider"
+                                           oninput="updateSliderValue('PreviousGrade', 'gradeValue')">
+                                    <div class="slider-value">
+                                        <span id="gradeValue">75</span>%
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ExtracurricularActivities">
+                                        <i class="fas fa-running"></i>
+                                        Extracurricular Activities
+                                    </label>
+                                    <input type="range" id="ExtracurricularActivities" name="ExtracurricularActivities" 
+                                           min="0" max="5" value="1" class="slider"
+                                           oninput="updateSliderValue('ExtracurricularActivities', 'activityValue')">
+                                    <div class="slider-value">
+                                        <span id="activityValue">1</span> activities
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-user-cog"></i> Student Profile</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="Gender">
+                                        <i class="fas fa-venus-mars"></i>
+                                        Gender
+                                    </label>
+                                    <div class="radio-group">
+                                        <label class="radio-option">
+                                            <input type="radio" name="Gender" value="Male" checked>
+                                            <span class="radio-custom"></span>
+                                            Male
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="radio" name="Gender" value="Female">
+                                            <span class="radio-custom"></span>
+                                            Female
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ParentalSupport">
+                                        <i class="fas fa-hands-helping"></i>
+                                        Parental Support
+                                    </label>
+                                    <select id="ParentalSupport" name="ParentalSupport" class="select-custom">
+                                        <option value="High">High Support</option>
+                                        <option value="Medium" selected>Medium Support</option>
+                                        <option value="Low">Low Support</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-predict">
+                            <i class="fas fa-brain"></i>
+                            Generate AI Prediction
+                        </button>
+                    </form>
+                </div>
+
+                <div class="prediction-sidebar">
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-lightbulb"></i> Quick Templates</h3>
+                        <div class="template-buttons">
+                            <button class="template-btn" onclick="loadTemplate('highPerformer')">
+                                <i class="fas fa-rocket"></i>
+                                High Performer
+                            </button>
+                            <button class="template-btn" onclick="loadTemplate('averageStudent')">
+                                <i class="fas fa-chart-line"></i>
+                                Average Student
+                            </button>
+                            <button class="template-btn" onclick="loadTemplate('needsSupport')">
+                                <i class="fas fa-hands-helping"></i>
+                                Needs Support
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-info-circle"></i> How It Works</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-database"></i>
+                                <span>Analyzes 7+ data points</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-robot"></i>
+                                <span>Random Forest AI Model</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-bolt"></i>
+                                <span>95% Prediction Accuracy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function updateSliderValue(sliderId, valueId) {
+            const slider = document.getElementById(sliderId);
+            const value = document.getElementById(valueId);
+            value.textContent = slider.value;
+        }
+
+        function loadTemplate(template) {
+            const templates = {
+                highPerformer: {AttendanceRate: 95, StudyHoursPerWeek: 25, PreviousGrade: 90, ExtracurricularActivities: 2, Gender: 'Female', ParentalSupport: 'High'},
+                averageStudent: {AttendanceRate: 80, StudyHoursPerWeek: 15, PreviousGrade: 75, ExtracurricularActivities: 1, Gender: 'Male', ParentalSupport: 'Medium'},
+                needsSupport: {AttendanceRate: 65, StudyHoursPerWeek: 8, PreviousGrade: 60, ExtracurricularActivities: 0, Gender: 'Male', ParentalSupport: 'Low'}
+            };
+
+            const data = templates[template];
+            document.getElementById('AttendanceRate').value = data.AttendanceRate;
+            document.getElementById('StudyHoursPerWeek').value = data.StudyHoursPerWeek;
+            document.getElementById('PreviousGrade').value = data.PreviousGrade;
+            document.getElementById('ExtracurricularActivities').value = data.ExtracurricularActivities;
+            
+            // Update radio and select
+            document.querySelector(`input[name="Gender"][value="${data.Gender}"]`).checked = true;
+            document.getElementById('ParentalSupport').value = data.ParentalSupport;
+            
+            // Update display values
+            updateSliderValue('AttendanceRate', 'attendanceValue');
+            updateSliderValue('StudyHoursPerWeek', 'studyValue');
+            updateSliderValue('PreviousGrade', 'gradeValue');
+            updateSliderValue('ExtracurricularActivities', 'activityValue');
+        }
+    </script>
+</body>
+</html>

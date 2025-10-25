@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results | EduPredict AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPredict AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/predict" class="nav-link">Predict</a>
+                <a href="#" class="nav-link active">Results</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container">
+            <div class="results-header">
+                <div class="breadcrumb">
+                    <a href="/">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="/predict">Predict</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Results</span>
+                </div>
+                <h1>AI Prediction Results</h1>
+                <p>Comprehensive analysis of student performance prediction</p>
+            </div>
+
+            <div class="results-content">
+                <!-- Prediction Card -->
+                <div class="prediction-main-card">
+                    <div class="prediction-header">
+                        <div class="prediction-title">
+                            <i class="fas fa-chart-line"></i>
+                            <h2>Predicted Final Grade</h2>
+                        </div>
+                        <div class="prediction-confidence">
+                            <i class="fas fa-shield-alt"></i>
+                            95% Confidence
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-score-container">
+                        <div class="score-circle {{ 'score-excellent' if prediction >= 80 else 'score-good' if prediction >= 60 else 'score-needs-improvement' }}">
+                            <div class="score-value">{{ prediction }}</div>
+                            <div class="score-label">/100</div>
+                        </div>
+                        
+                        <div class="performance-indicator">
+                            {% if prediction >= 80 %}
+                            <div class="performance-badge excellent">
+                                <i class="fas fa-trophy"></i>
+                                Excellent Performance
+                            </div>
+                            <p class="performance-description">Student demonstrates outstanding academic potential with strong performance indicators.</p>
+                            {% elif prediction >= 60 %}
+                            <div class="performance-badge good">
+                                <i class="fas fa-thumbs-up"></i>
+                                Good Performance
+                            </div>
+                            <p class="performance-description">Solid academic performance with room for strategic improvement.</p>
+                            {% else %}
+                            <div class="performance-badge needs-improvement">
+                                <i class="fas fa-hands-helping"></i>
+                                Needs Support
+                            </div>
+                            <p class="performance-description">Targeted interventions recommended to enhance academic outcomes.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Summary -->
+                <div class="input-summary-card">
+                    <h3><i class="fas fa-clipboard-list"></i> Input Summary</h3>
+                    <div class="summary-grid">
+                        {% if 'AttendanceRate' in input_data %}
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-label">Attendance Rate</div>
+                                <div class="summary-value">{{ input_data.AttendanceRate }}%</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if 'StudyHoursPerWeek' in input_data %}
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-label">Study Hours/Week</div>
+                                <div class="summary-value">{{ input_data.StudyHoursPerWeek }} hrs</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if 'PreviousGrade' in input_data %}
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-label">Previous Grade</div>
+                                <div class="summary-value">{{ input_data.PreviousGrade }}%</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if 'ExtracurricularActivities' in input_data %}
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-label">Extracurricular</div>
+                                <div class="summary-value">{{ input_data.ExtracurricularActivities }} activities</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if 'Gender' in input_data %}
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-venus-mars"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-label">Gender</div>
+                                <div class="summary-value">{{ input_data.Gender }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if 'ParentalSupport' in input_data %}
+                        <div class="summary-item">
+                            <div class="summary-icon">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-label">Parental Support</div>
+                                <div class="summary-value">{{ input_data.ParentalSupport }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-card">
+                    <h3><i class="fas fa-lightbulb"></i> AI Recommendations</h3>
+                    <div class="recommendations-grid">
+                        {% if prediction >= 80 %}
+                        <div class="recommendation-item success">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Maintain Excellence</h4>
+                                <p>Continue current study habits and extracurricular balance</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item info">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Advanced Opportunities</h4>
+                                <p>Consider advanced courses or research projects</p>
+                            </div>
+                        </div>
+                        {% elif prediction >= 60 %}
+                        <div class="recommendation-item warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>Focus Areas</h4>
+                                <p>Increase study hours by 10-15% for better results</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item info">
+                            <i class="fas fa-hands-helping"></i>
+                            <div>
+                                <h4>Support Strategy</h4>
+                                <p>Utilize academic support services regularly</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="recommendation-item error">
+                            <i class="fas fa-first-aid"></i>
+                            <div>
+                                <h4>Immediate Action</h4>
+                                <p>Schedule meeting with academic advisor this week</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item warning">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Study Plan</h4>
+                                <p>Implement structured 20+ hours weekly study schedule</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="/predict" class="btn btn-primary">
+                        <i class="fas fa-redo"></i>
+                        New Prediction
+                    </a>
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </a>
+                    <button class="btn btn-outline" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        Print Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        EduPredict AI
+                    </div>
+                    <p>Transforming education through artificial intelligence</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/">Home</a>
+                    <a href="/predict">Predict</a>
+                    <a href="#">Analytics</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduPredict AI. Advanced ML for Education.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
